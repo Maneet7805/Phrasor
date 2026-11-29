@@ -39,7 +39,7 @@ public sealed record HotkeyChord(bool Ctrl, bool Alt, bool Shift, bool Win, stri
     {
         if (string.IsNullOrEmpty(Key)) return "Press a key together with Ctrl or Alt.";
         if (!Ctrl && !Alt) return "Include Ctrl or Alt so normal typing can't trigger it.";
-        if (Ctrl && Alt && !Shift && Key is "Delete") return "Ctrl+Alt+Delete is reserved by Windows.";
+        if (Ctrl && Alt && !Shift && Key.Equals("Delete", StringComparison.OrdinalIgnoreCase)) return "Ctrl+Alt+Delete is reserved by Windows.";
         return null;
     }
 

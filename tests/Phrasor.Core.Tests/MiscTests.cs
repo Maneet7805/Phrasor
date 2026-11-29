@@ -135,6 +135,15 @@ public class HotkeyChordTests
         Assert.Null(chord.Problem());
     }
 
+    [Theory]
+    [InlineData("Ctrl+Alt+delete")]
+    [InlineData("ctrl+alt+DELETE")]
+    public void Ctrl_alt_delete_is_reserved_in_any_case(string text)
+    {
+        Assert.True(HotkeyChord.TryParse(text, out var chord));
+        Assert.Contains("reserved", chord.Problem());
+    }
+
     [Fact]
     public void A_chord_with_no_key_has_a_problem()
     {

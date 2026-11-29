@@ -4,6 +4,7 @@ All notable changes to Phrasor are listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+- **Fixed:** A shortcut written as `Ctrl+Alt+delete` in any letter case is now reported as reserved by Windows (#276).
 - **Fixed:** Voice input no longer needs loud speech. Quiet recordings are brought up to a normal level before the speech check, and silence or background noise is still not sent (#272).
 - **Fixed:** The private-key check could freeze on a very long run of text that looks like key header lines. It now finishes straight away (#263).
 - **Added:** `--data-dir <folder>` starts a test copy with its own settings, keys, History and logs, so you can try a build while your installed copy keeps running. It never offers to install, never updates and never touches Start with Windows (#244).
