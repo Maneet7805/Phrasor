@@ -22,6 +22,9 @@ public class SecretScannerTests
     [InlineData("password = hunter2hunter2")]
     [InlineData("{\"api_key\": \"abcdef123456\"}")]
     [InlineData("TOKEN: abcdefghij12")]
+    [InlineData("DB_PASSWORD=abc123def456")]
+    [InlineData("client_secret=abc123def456")]
+    [InlineData("OPENAI_API_KEY=abc123def456")]
     public void Credential_shapes_are_flagged(string text) =>
         Assert.True(SecretScanner.LooksLikeSecret(text));
 

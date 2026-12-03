@@ -36,7 +36,7 @@ public static partial class SecretScanner
         @"|\beyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}")]
     private static partial Regex KnownTokenRegex();
 
-    // "password = hunter2hunter2", "api_key: abc123...", "token":"..." — a name followed by : or = and a long value that looks random (see LooksLikeSecretValue).
-    [GeneratedRegex(@"\b(?:api[_-]?key|secret|token|password|passwd|pwd)\b[""']?\s*[:=]\s*[""']?([^\s""']{8,})", RegexOptions.IgnoreCase)]
+    // "password = hunter2hunter2", "api_key: abc123...", "token":"..." — a name followed by : or = and a long value that looks random (see LooksLikeSecretValue). The name may follow "_" (DB_PASSWORD), so \b is not used.
+    [GeneratedRegex(@"(?<![A-Za-z0-9])(?:api[_-]?key|secret|token|password|passwd|pwd)\b[""']?\s*[:=]\s*[""']?([^\s""']{8,})", RegexOptions.IgnoreCase)]
     private static partial Regex AssignmentRegex();
 }
