@@ -69,10 +69,21 @@ public class ErrorMappingTests
     [InlineData("450ms", 0.45)]
     [InlineData("1m3s", 63)]
     [InlineData("2s", 2)]
+    [InlineData("1h2m3s", 3723)]
+    [InlineData("2h", 7200)]
     public void Try_again_formats(string text, double seconds)
     {
         var ex = Map(HttpStatusCode.TooManyRequests, "{\"error\":{\"message\":\"Please try again in " + text + ".\"}}");
         Assert.Equal(seconds, ex.RetryAfter!.Value.TotalSeconds, 3);
+    }
+
+    [Theory]
+    [InlineData("a few minutes")]
+    [InlineData("20 seconds")]
+    public void Try_again_without_a_readable_time_gives_no_wait(string text)
+    {
+        var ex = Map(HttpStatusCode.TooManyRequests, "{\"error\":{\"message\":\"Please try again in " + text + ".\"}}");
+        Assert.Null(ex.RetryAfter);
     }
 
     [Fact]

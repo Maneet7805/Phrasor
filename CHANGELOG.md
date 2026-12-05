@@ -4,6 +4,7 @@ All notable changes to Phrasor are listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+- **Fixed:** A rate-limit message giving the wait in hours, or in words, was read as zero seconds, so Phrasor retried at once instead of treating it as a long or unknown wait (#281).
 - **Fixed:** The key-or-token check now catches names with a prefix, such as `DB_PASSWORD=`, `client_secret=` and `OPENAI_API_KEY=` (#278).
 - **Fixed:** A shortcut written as `Ctrl+Alt+delete` in any letter case is now reported as reserved by Windows (#276).
 - **Fixed:** Voice input no longer needs loud speech. Quiet recordings are brought up to a normal level before the speech check, and silence or background noise is still not sent (#272).
