@@ -206,10 +206,11 @@ public sealed partial class OpenAiCompatibleClient(HttpClient http) : ILlmClient
             double.TryParse(values.FirstOrDefault(), NumberStyles.Float, CultureInfo.InvariantCulture, out var secs))
             return TimeSpan.FromSeconds(secs);
 
-        // Groq: "Please try again in 7.5s" or "in 1m3.2s" or "in 450ms"
+        // Groq: "Please try again in 7.5s" or "in 1m3.2s", "in 450ms" or "in 2h5m". No readable time means no wait, not zero.
         var match = TryAgainRegex().Match(message);
-        if (!match.Success) return null;
+        if (!match.Success || !(match.Groups["h"].Success || match.Groups["m"].Success || match.Groups["s"].Success || match.Groups["ms"].Success)) return null;
         double total = 0;
+        if (match.Groups["h"].Success) total += double.Parse(match.Groups["h"].Value, CultureInfo.InvariantCulture) * 3600;
         if (match.Groups["m"].Success) total += double.Parse(match.Groups["m"].Value, CultureInfo.InvariantCulture) * 60;
         if (match.Groups["s"].Success) total += double.Parse(match.Groups["s"].Value, CultureInfo.InvariantCulture);
         if (match.Groups["ms"].Success) total += double.Parse(match.Groups["ms"].Value, CultureInfo.InvariantCulture) / 1000;
@@ -225,7 +226,7 @@ public sealed partial class OpenAiCompatibleClient(HttpClient http) : ILlmClient
             && requested > limit;
     }
 
-    [GeneratedRegex(@"try again in (?:(?<m>\d+(?:\.\d+)?)m(?!s))?(?:(?<s>\d+(?:\.\d+)?)s)?(?:(?<ms>\d+(?:\.\d+)?)ms)?", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"try again in (?:(?<h>\d+(?:\.\d+)?)h)?(?:(?<m>\d+(?:\.\d+)?)m(?!s))?(?:(?<s>\d+(?:\.\d+)?)s)?(?:(?<ms>\d+(?:\.\d+)?)ms)?", RegexOptions.IgnoreCase)]
     private static partial Regex TryAgainRegex();
 
     [GeneratedRegex(@"Limit\s+(?<limit>\d+).*?Requested\s+(?<req>\d+)", RegexOptions.IgnoreCase | RegexOptions.Singleline)]
