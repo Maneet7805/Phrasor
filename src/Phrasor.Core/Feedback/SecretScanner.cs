@@ -26,6 +26,8 @@ public static partial class SecretScanner
     [GeneratedRegex(
         @"\b(?:sk|pk|rk)-(?=[A-Za-z0-9_-]*[0-9A-Z])[A-Za-z0-9_-]{16,}" +
         @"|\bgsk_[A-Za-z0-9]{16,}" +
+        @"|\bnvapi-[A-Za-z0-9_-]{30,}" +
+        @"|\bxai-[A-Za-z0-9]{30,}" +
         @"|\bgh[pousr]_[A-Za-z0-9]{20,}" +
         @"|\bgithub_pat_[A-Za-z0-9_]{20,}" +
         @"|\bAKIA(?![0-9A-Z]*EXAMPLE)[0-9A-Z]{16}\b" +
