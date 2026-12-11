@@ -30,6 +30,16 @@ public sealed class SecretMapFileTests : IDisposable
     }
 
     [Fact]
+    public void An_entry_with_no_value_is_left_out_and_the_others_are_kept()
+    {
+        File.WriteAllText(File_, """{"groq":null,"gemini":"BBBB"}""");
+
+        var map = SecretMapFile.Read(File_);
+
+        Assert.Equal("gemini", Assert.Single(map).Key);
+    }
+
+    [Fact]
     public void Damaged_file_is_kept_as_bad_copy_and_logged_without_its_content()
     {
         const string damaged = """{"groq":"AAAA","gemini":"BB""";
