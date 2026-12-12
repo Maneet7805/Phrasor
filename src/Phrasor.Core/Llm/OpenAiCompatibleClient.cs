@@ -112,9 +112,9 @@ public sealed partial class OpenAiCompatibleClient(HttpClient http) : ILlmClient
             using var doc = JsonDocument.Parse(text);
             return doc.RootElement.TryGetProperty("text", out var t) ? (t.GetString() ?? "").Trim() : "";
         }
-        catch (JsonException ex)
+        catch (Exception ex) when (ex is JsonException or InvalidOperationException)
         {
-            throw new LlmException(LlmErrorKind.Server, "The transcription response was not valid JSON.", inner: ex);
+            throw new LlmException(LlmErrorKind.Server, "The transcription response was in an unexpected format.", inner: ex);
         }
     }
 
@@ -185,12 +185,16 @@ public sealed partial class OpenAiCompatibleClient(HttpClient http) : ILlmClient
             using var doc = JsonDocument.Parse(body);
             var root = doc.RootElement;
             if (root.ValueKind == JsonValueKind.Array && root.GetArrayLength() > 0) root = root[0]; // Gemini sometimes wraps errors in an array
-            if (root.TryGetProperty("error", out var error))
+            // TryGetProperty throws on anything but an object, and an error body can be any JSON.
+            if (root.ValueKind == JsonValueKind.Object)
             {
-                if (error.ValueKind == JsonValueKind.String) return error.GetString();
-                if (error.TryGetProperty("message", out var msg) && msg.ValueKind == JsonValueKind.String) return msg.GetString();
+                if (root.TryGetProperty("error", out var error))
+                {
+                    if (error.ValueKind == JsonValueKind.String) return error.GetString();
+                    if (error.ValueKind == JsonValueKind.Object && error.TryGetProperty("message", out var msg) && msg.ValueKind == JsonValueKind.String) return msg.GetString();
+                }
+                if (root.TryGetProperty("message", out var m) && m.ValueKind == JsonValueKind.String) return m.GetString();
             }
-            if (root.TryGetProperty("message", out var m) && m.ValueKind == JsonValueKind.String) return m.GetString();
         }
         catch (JsonException)
         {
