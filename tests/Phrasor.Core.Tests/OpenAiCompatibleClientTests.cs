@@ -249,6 +249,32 @@ public class OpenAiCompatibleClientTests
         Assert.Equal(LlmErrorKind.Server, ex.Kind);
     }
 
+    [Theory]
+    [InlineData("[]")]
+    [InlineData("null")]
+    [InlineData("\"Bad gateway\"")]
+    [InlineData("[\"Bad gateway\"]")]
+    [InlineData("""{"error":null}""")]
+    [InlineData("""{"error":5}""")]
+    public async Task An_error_body_with_an_unexpected_json_shape_is_still_mapped_by_status(string body)
+    {
+        var (client, _) = ClientReturning(Json(body, HttpStatusCode.BadGateway));
+        var ex = await Assert.ThrowsAsync<LlmException>(() => client.CompleteAsync(Endpoint, Messages, new ChatOptions(), CancellationToken.None));
+        Assert.Equal(LlmErrorKind.Server, ex.Kind);
+        Assert.Equal(body, ex.Message);
+    }
+
+    [Theory]
+    [InlineData("[]")]
+    [InlineData("\"hello\"")]
+    [InlineData("""{"text":5}""")]
+    public async Task Transcribe_reply_with_an_unexpected_json_shape_is_a_server_error(string body)
+    {
+        var (client, _) = ClientReturning(Json(body));
+        var ex = await Assert.ThrowsAsync<LlmException>(() => client.TranscribeAsync(Endpoint, [1], "a.wav", null, TimeSpan.FromSeconds(5), CancellationToken.None));
+        Assert.Equal(LlmErrorKind.Server, ex.Kind);
+    }
+
     [Fact]
     public async Task Transcribe_http_error_is_mapped()
     {
