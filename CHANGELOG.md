@@ -4,6 +4,7 @@ All notable changes to Phrasor are listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+- **Fixed:** A standing requirement with an empty (null) value in the settings file is now ignored, instead of possibly causing an error when saving Settings (#291).
 - **Fixed:** An unusual reply from a provider (JSON in an unexpected shape) is now reported as a provider error, so the fallback model can still be tried (#289).
 - **Fixed:** A damaged key file with an empty entry no longer makes reading that key fail with an error (#287).
 - **Fixed:** A rate-limit message giving the wait in hours, or in words, was read as zero seconds, so Phrasor retried at once instead of treating it as a long or unknown wait (#281).
