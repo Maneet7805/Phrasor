@@ -193,6 +193,31 @@ public class UpdateCheckerTests
         }
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Download_to_an_unwritable_place_gives_an_update_exception(bool folderIsAFile)
+    {
+        var root = Path.Combine(Path.GetTempPath(), "pf-update-test-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(root);
+        var blocked = Path.Combine(root, "Phrasor.exe");
+        File.WriteAllText(blocked, "old");
+        if (!folderIsAFile) File.SetAttributes(blocked, FileAttributes.ReadOnly);
+        try
+        {
+            var checker = new UpdateChecker(new HttpClient(new FakeHandler(r =>
+                r.RequestUri!.ToString() == SumsUrl ? Text($"{new string('0', 64)}  Phrasor.exe\n") : new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent([1]) })));
+            var release = UpdateChecker.ParseLatestRelease(ReleaseJson())!;
+
+            await Assert.ThrowsAsync<UpdateException>(() => checker.DownloadVerifiedAsync(release, folderIsAFile ? blocked : root, "1.0.0"));
+        }
+        finally
+        {
+            File.SetAttributes(blocked, FileAttributes.Normal);
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
     [Fact]
     public async Task Download_rejects_and_deletes_a_file_that_does_not_match()
     {

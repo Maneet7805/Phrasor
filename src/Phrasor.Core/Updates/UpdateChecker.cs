@@ -88,11 +88,11 @@ public sealed class UpdateChecker(HttpClient http, string repository = UpdateChe
     {
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
         timeout.CancelAfter(downloadTimeout ?? DefaultDownloadTimeout);
-        Directory.CreateDirectory(directory);
         var path = Path.Combine(directory, ExeAssetName);
 
         try
         {
+            Directory.CreateDirectory(directory);
             progress?.Report(new UpdateProgress(UpdateStage.Preparing, 0, null));
             var sums = await GetStringAsync(release.ChecksumsUrl, currentVersion, timeout.Token).ConfigureAwait(false);
             var expected = FindChecksum(sums, ExeAssetName)
@@ -132,7 +132,7 @@ public sealed class UpdateChecker(HttpClient http, string repository = UpdateChe
             TryDelete(path); // not the caller: the download timed out
             throw new UpdateException("The download took too long. Try again.", ex);
         }
-        catch (Exception ex) when (ex is HttpRequestException or IOException)
+        catch (Exception ex) when (ex is HttpRequestException or IOException or UnauthorizedAccessException)
         {
             TryDelete(path);
             throw new UpdateException("Downloading the update failed. Try again later.", ex);
