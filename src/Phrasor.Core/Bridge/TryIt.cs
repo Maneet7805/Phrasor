@@ -31,7 +31,7 @@ public static class TryItErrors
         [TooLong] = "That draft is too long to rewrite here. Try a shorter one.",
         [KeyRejected] = "The provider did not accept your API key. Check it in Settings.",
         [ModelNotFound] = "The provider doesn't know that model name. Check the model in Settings.",
-        [RateLimit] = "The provider's rate limit was reached. Wait a minute and try again.",
+        [RateLimit] = "The provider's rate limit was reached. Try again later.",
         [Offline] = "Couldn't reach the provider. Check your internet connection.",
         [Timeout] = "The provider took too long to answer. Try again.",
         [ProviderError] = "The provider couldn't complete this request. Try again shortly.",

@@ -205,7 +205,7 @@ A typical rewrite uses about 1,200 input tokens, most of which is the cached sys
 | --- | --- |
 | Shortcut does nothing | Another app may own it. Settings → Shortcuts shows conflicts. Also check *Pause shortcuts* in the tray menu |
 | "Couldn't read text here" | The field is empty, or the app runs as administrator. Select the text and use *Optimise selection*, or copy it manually |
-| "Rate limit reached" | Wait a few seconds; the fallback model is used automatically |
+| "Rate limit reached" | The fallback model is tried automatically. The message says how long to wait: seconds for the per-minute limit, longer once the day's 100 requests are used up |
 | Result copied instead of replaced | Focus changed, the field changed, or the app rejected the paste. Press <kbd>Ctrl</kbd>+<kbd>V</kbd> |
 | A shortcut types a character (e.g. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd> types "ḍ") | Your keyboard layout uses <kbd>Ctrl</kbd>+<kbd>Alt</kbd> as AltGr. Phrasor warns about this at startup and in Settings; pick a shortcut without <kbd>Ctrl</kbd>+<kbd>Alt</kbd>, e.g. <kbd>Alt</kbd>+<kbd>V</kbd> |
 | Voice records the wrong microphone | Phrasor uses Windows' default recording device: Settings → System → Sound → Input |

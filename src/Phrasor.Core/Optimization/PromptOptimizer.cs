@@ -164,10 +164,10 @@ public sealed class PromptOptimizer(ILlmClient client, Func<TimeSpan, Cancellati
                 warnings.Add("Check these numbers; they weren't in your draft: " + string.Join(", ", added.Take(8)));
         }
 
-        // Tell the user when the backup model answered: its rewrites of long drafts can be weaker, and a rate limit
-        // usually clears within a minute, so re-running may get the main model.
+        // Tell the user when the backup model answered: its rewrites of long drafts can be weaker, and re-running
+        // after a rate limit clears may get the main model.
         if (IndexOfEndpoint(endpoints, endpoint) > 0)
-            warnings.Add($"Answered by the backup model ({endpoint.Label}) because {endpoints[0].Label} couldn't answer. Press Ctrl+R after a minute to try the main model again.");
+            warnings.Add($"Answered by the backup model ({endpoint.Label}) because {endpoints[0].Label} couldn't answer. Press Ctrl+R later to try the main model again.");
 
         string finalPrompt;
         var verdict = parsed.Verdict;
