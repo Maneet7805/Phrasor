@@ -76,13 +76,13 @@ public class EndpointResolverTests
     }
 
     [Fact]
-    public void A_voice_model_left_empty_by_hand_does_not_crash()
+    public void A_voice_model_left_empty_by_hand_falls_back_to_the_default()
     {
         var secrets = new SettingsTests.MemorySecrets();
         var settings = new AppSettings();
         settings.Voice.Model = null!;
         secrets.Set(settings.Voice.Provider, "gsk_test");
 
-        Assert.Equal("", EndpointResolver.ResolveVoice(settings, secrets)!.Model);
+        Assert.Equal(Phrasor.Core.Llm.ProviderPresets.Groq.DefaultTranscriptionModel, EndpointResolver.ResolveVoice(settings, secrets)!.Model);
     }
 }

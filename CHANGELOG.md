@@ -5,10 +5,9 @@ All notable changes to Phrasor are listed here. The format follows [Keep a Chang
 ## [Unreleased]
 
 - **Added:** When 10 or fewer of the day's free Groq requests remain, the review window says how many.
-- **Fixed:** A settings file with an empty (null) voice model no longer crashes voice input.
+- **Fixed:** A settings file with an empty (null) voice model no longer crashes voice input; the default model is used.
 - **Fixed:** A long rate-limit wait is now shown in minutes or hours instead of hundreds of seconds, and messages no longer say a limit clears in a minute.
 - **Fixed:** The app, README and project page now state Groq's current free limits (10 requests a minute, 100 a day per model), and the Quality check warns at 100 requests.
-
 - **Fixed:** A shortcut whose key is a number such as `Ctrl+Alt+65` is now rejected instead of being saved (#293).
 - **Fixed:** An update that can't be written to disk now shows the plain "Downloading the update failed" message (#294).
 - **Fixed:** A standing requirement with an empty (null) value in the settings file is now ignored, instead of possibly causing an error when saving Settings (#291).

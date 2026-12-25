@@ -169,8 +169,9 @@ public sealed class PromptOptimizer(ILlmClient client, Func<TimeSpan, Cancellati
         if (IndexOfEndpoint(endpoints, endpoint) > 0)
             warnings.Add($"Answered by the backup model ({endpoint.Label}) because {endpoints[0].Label} couldn't answer. Press Ctrl+R later to try the main model again.");
 
-        if (response.RequestsLeft is { } left and <= LowRequestsLeft)
-            warnings.Add($"{left} free {(left == 1 ? "request" : "requests")} left today on {endpoint.Model}.");
+        var notice = response.RequestsLeft is { } left and <= LowRequestsLeft
+            ? $"{left} free {(left == 1 ? "request" : "requests")} left today on {endpoint.Model}."
+            : null;
 
         string finalPrompt;
         var verdict = parsed.Verdict;
@@ -200,6 +201,7 @@ public sealed class PromptOptimizer(ILlmClient client, Func<TimeSpan, Cancellati
             Changes = verdict == Verdict.Unchanged ? [] : parsed.Changes,
             Questions = parsed.Questions,
             Warnings = warnings,
+            Notice = notice,
             Model = endpoint.Label,
             Elapsed = stopwatch.Elapsed,
             PromptTokens = promptTokens,

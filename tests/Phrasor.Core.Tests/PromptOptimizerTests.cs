@@ -780,7 +780,8 @@ public class PromptOptimizerTests
 
         var result = await new PromptOptimizer(client).OptimizeAsync(new OptimizeRequest { Text = "do it" }, [Primary]);
 
-        Assert.Equal(told, result.Warnings.Contains("3 free requests left today on big-model."));
+        Assert.Equal(told ? "3 free requests left today on big-model." : null, result.Notice);
+        Assert.DoesNotContain(result.Warnings, w => w.Contains("requests left"));
     }
 
     internal sealed class FakeClient(Func<FakeCall, string> respond) : ILlmClient

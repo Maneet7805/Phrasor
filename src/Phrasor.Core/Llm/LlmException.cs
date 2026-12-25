@@ -89,7 +89,7 @@ public sealed partial class LlmException : Exception
         LlmErrorKind.Auth => "The API key was rejected. Check it in Settings → Model.",
         LlmErrorKind.RateLimit => RetryAfter is { } wait
             ? $"Free-tier rate limit reached. Try again in about {Wait(wait)}."
-            : "Free-tier rate limit reached. Wait a minute and try again.",
+            : "Free-tier rate limit reached. Try again later.",
         LlmErrorKind.TooLarge => "This prompt is too long for the model's free-tier limit. Try Light mode, optimise a selection, or shorten the pasted material.",
         LlmErrorKind.ModelNotFound => "The model name wasn't recognised by the provider. Check it in Settings → Model.",
         LlmErrorKind.Truncated => "The model ran out of output space. Try again, or use Light mode.",

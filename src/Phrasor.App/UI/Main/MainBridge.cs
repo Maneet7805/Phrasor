@@ -128,7 +128,7 @@ internal sealed class MainBridge : IMainWindowApi
             _lastRewrite = r.Prompt;
             _lastOriginal = request.Text;
             outcome = BridgeLog.Ok;
-            json = BridgeEvents.TryItDone(number, new TryItOutput(r.Prompt, r.Verdict.ToString(), r.TaskType.ToString(), r.Changes, r.Warnings));
+            json = BridgeEvents.TryItDone(number, new TryItOutput(r.Prompt, r.Verdict.ToString(), r.TaskType.ToString(), r.Changes, r.Notice is null ? r.Warnings : [.. r.Warnings, r.Notice]));
         }
         catch (Exception ex)
         {
