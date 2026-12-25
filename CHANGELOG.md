@@ -4,6 +4,8 @@ All notable changes to Phrasor are listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+- **Added:** When 10 or fewer of the day's free Groq requests remain, the review window says how many.
+- **Fixed:** A settings file with an empty (null) voice model no longer crashes voice input.
 - **Fixed:** A long rate-limit wait is now shown in minutes or hours instead of hundreds of seconds, and messages no longer say a limit clears in a minute.
 - **Fixed:** The app, README and project page now state Groq's current free limits (10 requests a minute, 100 a day per model), and the Quality check warns at 100 requests.
 

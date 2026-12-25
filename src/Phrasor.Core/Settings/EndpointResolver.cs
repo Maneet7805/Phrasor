@@ -78,6 +78,6 @@ public static class EndpointResolver
             keyProblem = new MissingKeyException(preset.DisplayName, preset.KeyUrl);
             return null;
         }
-        return new LlmEndpoint(preset, url, model.Trim(), key);
+        return new LlmEndpoint(preset, url, (model ?? "").Trim(), key); // a hand-edited file can hold null
     }
 }

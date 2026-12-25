@@ -74,4 +74,15 @@ public class EndpointResolverTests
         Assert.NotNull(voice);
         Assert.Equal(settings.Voice.Model.Trim(), voice.Model);
     }
+
+    [Fact]
+    public void A_voice_model_left_empty_by_hand_does_not_crash()
+    {
+        var secrets = new SettingsTests.MemorySecrets();
+        var settings = new AppSettings();
+        settings.Voice.Model = null!;
+        secrets.Set(settings.Voice.Provider, "gsk_test");
+
+        Assert.Equal("", EndpointResolver.ResolveVoice(settings, secrets)!.Model);
+    }
 }

@@ -37,6 +37,20 @@ public class OpenAiCompatibleClientTests
          "usage":{"prompt_tokens":11,"completion_tokens":7,"prompt_tokens_details":{"cached_tokens":5}}}
         """;
 
+    [Theory]
+    [InlineData("groq", 7)]
+    [InlineData("custom", null)]
+    public async Task The_days_remaining_requests_are_read_from_Groq_only(string provider, int? expected)
+    {
+        var response = Json(GoodReply);
+        response.Headers.Add("x-ratelimit-remaining-requests", "7");
+        var (client, _) = ClientReturning(response);
+
+        var r = await client.CompleteAsync(Endpoint with { Preset = ProviderPresets.Get(provider) }, Messages, new ChatOptions(), CancellationToken.None);
+
+        Assert.Equal(expected, r.RequestsLeft);
+    }
+
     [Fact]
     public async Task Complete_parses_content_usage_and_model()
     {

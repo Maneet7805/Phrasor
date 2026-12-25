@@ -169,6 +169,9 @@ public sealed class PromptOptimizer(ILlmClient client, Func<TimeSpan, Cancellati
         if (IndexOfEndpoint(endpoints, endpoint) > 0)
             warnings.Add($"Answered by the backup model ({endpoint.Label}) because {endpoints[0].Label} couldn't answer. Press Ctrl+R later to try the main model again.");
 
+        if (response.RequestsLeft is { } left and <= LowRequestsLeft)
+            warnings.Add($"{left} free {(left == 1 ? "request" : "requests")} left today on {endpoint.Model}.");
+
         string finalPrompt;
         var verdict = parsed.Verdict;
         if (verdict == Verdict.Unchanged)
@@ -210,6 +213,9 @@ public sealed class PromptOptimizer(ILlmClient client, Func<TimeSpan, Cancellati
             FailedCalls = failedCalls,
         };
     }
+
+    /// <summary>At or below this many of the day's requests, the user is told.</summary>
+    private const int LowRequestsLeft = 10;
 
     /// <summary>A repair shorter than this share of the first rewrite is treated as a bad repair and dropped.</summary>
     private const double MinRepairLengthRatio = 0.9;

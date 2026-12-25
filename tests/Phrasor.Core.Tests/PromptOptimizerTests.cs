@@ -770,16 +770,30 @@ public class PromptOptimizerTests
         Assert.DoesNotContain("failed_generation", ex.Message);
     }
 
+    [Theory]
+    [InlineData(3, true)]
+    [InlineData(11, false)]
+    [InlineData(null, false)]
+    public async Task The_user_is_told_only_when_few_requests_are_left(int? left, bool told)
+    {
+        var client = new FakeClient(_ => Json("Do it well.")) { RequestsLeft = left };
+
+        var result = await new PromptOptimizer(client).OptimizeAsync(new OptimizeRequest { Text = "do it" }, [Primary]);
+
+        Assert.Equal(told, result.Warnings.Contains("3 free requests left today on big-model."));
+    }
+
     internal sealed class FakeClient(Func<FakeCall, string> respond) : ILlmClient
     {
         public List<FakeCall> Calls { get; } = [];
+        public int? RequestsLeft { get; init; }
 
         public Task<ChatResponse> CompleteAsync(LlmEndpoint endpoint, IReadOnlyList<ChatMessage> messages, ChatOptions options, CancellationToken ct)
         {
             var call = new FakeCall(endpoint, messages.ToList(), options);
             Calls.Add(call);
             var content = respond(call);
-            return Task.FromResult(new ChatResponse(content, "stop", 100, 50, 80, endpoint.Model));
+            return Task.FromResult(new ChatResponse(content, "stop", 100, 50, 80, endpoint.Model, RequestsLeft));
         }
 
         public Task<string> TranscribeAsync(LlmEndpoint endpoint, byte[] audio, string fileName, string? language, TimeSpan timeout, CancellationToken ct) =>
