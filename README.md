@@ -182,7 +182,7 @@ The tests used `openai/gpt-oss-120b` on Groq's free tier, with one run per case;
 
 | Provider | Default model | Notes |
 | --- | --- | --- |
-| **Groq** (default) | `openai/gpt-oss-120b`, fallback `openai/gpt-oss-20b` | Free tier: 30 requests/min, 1,000/day and 8K tokens/min per model. That comfortably covers personal use |
+| **Groq** (default) | `openai/gpt-oss-120b`, fallback `openai/gpt-oss-20b` | Free tier: 10 requests/min, 100/day and 8K tokens/min per model, so about 100 rewrites a day on each |
 | Gemini | `gemini-3.5-flash-lite` | Free tier available. Google may use free-tier prompts to improve its products |
 | Ollama | any local model | Fully offline, but slower and RAM-hungry |
 | Custom | any OpenAI-compatible API | Set the base URL, model and key |

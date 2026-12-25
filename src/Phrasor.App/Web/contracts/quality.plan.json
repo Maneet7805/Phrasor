@@ -16,8 +16,8 @@
       "runs": 90,
       "calls": 180,
       "minutes": 15,
-      "freeDailyCalls": 1000,
-      "overAllowance": false
+      "freeDailyCalls": 100,
+      "overAllowance": true
     }
   }
 }

@@ -24,8 +24,8 @@ public static class QualityPage
     public const int MaxRepeat = 5;
     public const int MaxModelChars = 100;
 
-    /// <summary>Groq's free plan: 1,000 requests a day per model. Gemini's differs; this is the stricter one, so the warning errs early.</summary>
-    public const int FreeDailyCalls = 1_000;
+    /// <summary>Groq's free plan: 100 requests a day per model. Gemini's differs; this is the stricter one, so the warning errs early.</summary>
+    public const int FreeDailyCalls = 100;
 
     // The runner waits 8 s after each run by default; a judge call adds a few more.
     private const int SecondsPerRun = 10, SecondsPerJudgedRun = 15;
