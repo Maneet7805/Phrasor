@@ -95,6 +95,18 @@ internal sealed class TrayContext : ApplicationContext
         }
         menu.Items.Add(modes);
 
+        var templates = new ToolStripMenuItem("Copy a template");
+        foreach (var template in PromptTemplates.All)
+        {
+            templates.DropDownItems.Add(template.Name, null, (_, _) =>
+            {
+                // Windows text boxes need CRLF to break lines.
+                ClipboardText.Write(template.Text.ReplaceLineEndings());
+                _services.Notify($"{template.Name} template copied. Paste it and fill in the blanks.", ToolTipIcon.Info);
+            });
+        }
+        menu.Items.Add(templates);
+
         _restore.Click += (_, _) =>
         {
             if (_optimize.LastOriginal is { } original)

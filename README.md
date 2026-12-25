@@ -33,6 +33,7 @@ Most prompts are typed in a hurry: no deliverable, missing context, details buri
 - **Doesn't invent things.** When details are missing it asks you questions instead of making them up. Simple questions stay simple, and good prompts come back unchanged.
 - **Keeps exact details.** URLs, file paths, identifiers, numbers and quoted text are checked after every rewrite. Pasted code, stack traces and logs are held back and restored byte-for-byte.
 - **Your clipboard is safe.** It's saved before and restored after every operation.
+- **Templates.** Copy a fill-in outline for a bug report, code review or feature request from the tray menu. No key or request needed.
 - **Voice dictation.** Tap or hold a shortcut, speak, and the transcript is typed (or optimised) for you.
 - **Free to run.** Uses [Groq's](https://console.groq.com) free API tier by default. No card, no account with us, no server.
 - **Private by design.** Keys are encrypted with Windows DPAPI, and prompt text is never logged. A rewrite is kept only if you press Save to History (see Privacy).

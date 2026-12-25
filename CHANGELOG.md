@@ -4,6 +4,8 @@ All notable changes to Phrasor are listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+- **Added:** **Copy a template** in the tray menu gives a fill-in outline for a bug report, code review or feature request.
+
 - **Fixed:** A shortcut whose key is a number such as `Ctrl+Alt+65` is now rejected instead of being saved (#293).
 - **Fixed:** An update that can't be written to disk now shows the plain "Downloading the update failed" message (#294).
 - **Fixed:** A standing requirement with an empty (null) value in the settings file is now ignored, instead of possibly causing an error when saving Settings (#291).
