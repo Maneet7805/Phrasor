@@ -40,7 +40,7 @@ Most prompts are typed in a hurry: no deliverable, missing context, details buri
 <details>
 <summary><b>See the review window and the word-level diff view</b></summary>
 <br>
-<img src="docs/images/review-improved.png" width="640" alt="Phrasor review window showing an improved prompt, follow-up questions and what changed">
+<img src="docs/images/review-improved.png" width="640" alt="Phrasor review window showing an improved prompt and what changed">
 <br><br>
 <img src="docs/images/review-changes.png" width="640" alt="Changes tab showing removed words in red and added words in green">
 </details>
