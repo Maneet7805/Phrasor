@@ -172,6 +172,8 @@ A test set of 128 prompts (13 of them held out for final measurements) runs with
 
 With `--judge`, a second model also checks for answering instead of rewriting, invented details, dropped requirements (a rule or condition the user stated that the rewrite left out), changed intent (a question turned into an instruction, "fix" turned into "explain", a standing instruction turned into a one-off task, or pasted context turned into the task), rewrites written as the AI's reply, and added requests (deliverables, formats or "ask me first" steps the draft didn't ask for). Set the judge on the **Quality check** page to a different provider from the main model, so it isn't grading its own model family.
 
+These figures are for old versions, on an earlier set of 53 prompts. The current set has not been scored the same way.
+
 | Version | Passed all checks | Median / p95 latency |
 | --- | --- | --- |
 | 0.2 | 48/53 (91%) | 830 ms / 1.5 s |
