@@ -20,7 +20,7 @@ From PowerShell, in the repo folder, with Phrasor running or not:
 | `--pause-seconds N` | Wait between requests (default 8), to stay inside free-tier rate limits. |
 | `--include-held-out` | Also run the held-out cases. Only for the final measurement of a change. |
 
-The command returns when it's done; `progress.txt` in the output folder shows where it is. A full run with the judge is roughly 230 rewrites plus 230 judge calls, and takes about an hour.
+The command returns when it's done; `progress.txt` in the output folder shows where it is. A full run with the judge is at least 345 rewrites plus as many judge calls.
 
 **Free-tier limits.** Groq's free tier allows 100 requests a day per model (checked 2026-12-25), so a full run does not fit in one day: the runner stops at the limit and keeps what finished. Gemini (the judge) allows roughly 500 requests a day.
 

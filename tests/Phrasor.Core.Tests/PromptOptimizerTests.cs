@@ -784,10 +784,26 @@ public class PromptOptimizerTests
         Assert.DoesNotContain(result.Warnings, w => w.Contains("requests left"));
     }
 
+    [Fact]
+    public async Task The_requests_left_count_includes_the_repair_call()
+    {
+        FakeClient client = null!;
+        client = new FakeClient(_ =>
+        {
+            client.RequestsLeft = 2 - client.Calls.Count; // 1 after the rewrite, 0 after the repair
+            return Json(client.Calls.Count == 1 ? "Fix it." : "Fix the bug in src/app.cs please.");
+        });
+
+        var result = await new PromptOptimizer(client).OptimizeAsync(new OptimizeRequest { Text = "fix the bug in src/app.cs" }, [Primary]);
+
+        Assert.Equal(2, client.Calls.Count);
+        Assert.Equal("0 free requests left today on big-model.", result.Notice);
+    }
+
     internal sealed class FakeClient(Func<FakeCall, string> respond) : ILlmClient
     {
         public List<FakeCall> Calls { get; } = [];
-        public int? RequestsLeft { get; init; }
+        public int? RequestsLeft { get; set; }
 
         public Task<ChatResponse> CompleteAsync(LlmEndpoint endpoint, IReadOnlyList<ChatMessage> messages, ChatOptions options, CancellationToken ct)
         {

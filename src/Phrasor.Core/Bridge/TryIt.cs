@@ -10,7 +10,8 @@ namespace Phrasor.Core.Bridge;
 public sealed record TryItRequest(string Text, TaskType Task, OptimizeMode Mode);
 
 /// <summary>What the page may see of a finished run: only text the optimiser produced.</summary>
-public sealed record TryItOutput(string Rewrite, string Verdict, string Task, IReadOnlyList<string> Changes, IReadOnlyList<string> Warnings);
+public sealed record TryItOutput(string Rewrite, string Verdict, string Task, IReadOnlyList<string> Changes, IReadOnlyList<string> Warnings,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Notice = null);
 
 /// <summary>
 /// Plain failure kinds for Try-it, each with one fixed message. The message is looked up by kind, so provider text,

@@ -85,6 +85,7 @@ public sealed class PromptOptimizer(ILlmClient client, Func<TimeSpan, Cancellati
         var completionTokens = response.CompletionTokens;
         var cachedTokens = response.CachedTokens;
         var warnings = new List<string>();
+        var requestsLeft = response.RequestsLeft;
 
         // Repair pass: exact details (paths, numbers, identifiers...) that the rewrite dropped.
         var repairOutcome = RepairOutcome.NotNeeded;
@@ -121,6 +122,7 @@ public sealed class PromptOptimizer(ILlmClient client, Func<TimeSpan, Cancellati
                         promptTokens += repairResponse.PromptTokens;
                         completionTokens += repairResponse.CompletionTokens;
                         cachedTokens += repairResponse.CachedTokens;
+                        if (repairEndpoint.Equals(endpoint)) requestsLeft = repairResponse.RequestsLeft ?? requestsLeft;
                         repairOutcome = RepairOutcome.NoImprovement;
                         repairFailure = null;
                         var repaired = ResponseParser.Parse(repairResponse.Content);
@@ -169,7 +171,7 @@ public sealed class PromptOptimizer(ILlmClient client, Func<TimeSpan, Cancellati
         if (IndexOfEndpoint(endpoints, endpoint) > 0)
             warnings.Add($"Answered by the backup model ({endpoint.Label}) because {endpoints[0].Label} couldn't answer. Press Ctrl+R later to try the main model again.");
 
-        var notice = response.RequestsLeft is { } left and <= LowRequestsLeft
+        var notice = requestsLeft is { } left and <= LowRequestsLeft
             ? $"{left} free {(left == 1 ? "request" : "requests")} left today on {endpoint.Model}."
             : null;
 

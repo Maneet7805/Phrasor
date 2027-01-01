@@ -187,7 +187,7 @@ internal sealed class SettingsForm : Form
     private Control BuildVoice() => Stack(
         _voiceOn,
         Row(Label("Provider"), _voiceProvider, Label("Model"), _voiceModel),
-        Hint("Groq's free plan includes Whisper transcription (100 requests/day) with the same API key."),
+        Hint("Groq's free plan includes Whisper transcription with the same API key."),
         Row(Label("Language"), _voiceLanguage, new Label { Text = "ISO code such as en or ms; leave empty to auto-detect", AutoSize = true, Tag = "muted", Padding = new Padding(0, 4, 0, 0) }),
         Row(Label("Stop after"), _voiceMax, new Label { Text = "seconds", AutoSize = true, Padding = new Padding(0, 4, 0, 0) }),
         _voiceAuto,

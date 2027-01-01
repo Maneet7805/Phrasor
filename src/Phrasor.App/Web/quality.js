@@ -65,7 +65,7 @@
       planned = plan;
       var text = "This run makes about " + plan.calls + " requests (" + plan.runs + " rewrites" + (options().judge ? " and the same number of gradings" : "") +
         ") and takes about " + plan.minutes + " minutes. Free plans allow roughly " + plan.freeDailyCalls + " requests a day per model.";
-      if (plan.overAllowance) text += " That is more than one day's free allowance: the run will stop when the limit is reached and keep what finished.";
+      if (plan.overAllowance) text += " That may be more than one day's free allowance: if it is, the run stops at the limit and keeps what finished.";
       say("q-cost", text, plan.overAllowance ? "warn" : "");
       $("q-start").textContent = "Start quality check (about " + plan.calls + " requests)";
       sync();

@@ -101,8 +101,15 @@ internal sealed class TrayContext : ApplicationContext
             templates.DropDownItems.Add(template.Name, null, (_, _) =>
             {
                 // Windows text boxes need CRLF to break lines.
-                ClipboardText.Write(template.Text.ReplaceLineEndings());
-                _services.Notify($"{template.Name} template copied. Paste it and fill in the blanks.", ToolTipIcon.Info);
+                try
+                {
+                    ClipboardText.Write(template.Text.ReplaceLineEndings());
+                    _services.Notify($"{template.Name} template copied. Paste it and fill in the blanks.", ToolTipIcon.Info);
+                }
+                catch (System.Runtime.InteropServices.ExternalException)
+                {
+                    _services.Notify("The clipboard is busy. Choose the template again.", ToolTipIcon.Warning);
+                }
             });
         }
         menu.Items.Add(templates);
