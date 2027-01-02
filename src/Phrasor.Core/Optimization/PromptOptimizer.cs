@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using Phrasor.Core.Feedback;
 using Phrasor.Core.Llm;
 
 namespace Phrasor.Core.Optimization;
@@ -10,6 +11,7 @@ public enum OptimizeFailure
     NoEndpoint,
     Model,
     BadResponse,
+    Secret,
 }
 
 public sealed class OptimizeException(OptimizeFailure failure, string message, Exception? inner = null) : Exception(message, inner)
@@ -61,6 +63,10 @@ public sealed class PromptOptimizer(ILlmClient client, Func<TimeSpan, Cancellati
         if (original.Length > options.MaxInputChars)
             throw new OptimizeException(OptimizeFailure.TooLong,
                 $"The text is {original.Length:N0} characters; the limit is {options.MaxInputChars:N0}. Select just the prompt and use 'Optimise selection'.");
+        // Every path (selection, dictation, Try it, answers) sends through here. Check everything of the user's that goes out.
+        if (new[] { original, request.Answers, request.PersonalContext }.Any(t => t is not null && SecretScanner.LooksLikeSecret(t)))
+            throw new OptimizeException(OptimizeFailure.Secret,
+                "The draft, your answers or your personal context looks like it contains a key or token, so Phrasor didn't send it. Remove it and try again.");
         if (endpoints.Count == 0)
             throw new OptimizeException(OptimizeFailure.NoEndpoint, "No model is configured. Open Settings → Model.");
 

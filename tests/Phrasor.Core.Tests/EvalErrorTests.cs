@@ -153,6 +153,12 @@ public class EvalCaseSetTests
         Assert.All(cases, c => Assert.NotEqual(Expectation.Unspecified, c.Expect));
     }
 
+    [Theory]
+    [InlineData("eval/cases.json")]
+    [InlineData("eval/cases-write.json")]
+    public void No_case_is_stopped_by_the_key_check(string file) =>
+        Assert.All(EvalRunner.LoadCases(RepoFile(file)), c => Assert.False(Phrasor.Core.Feedback.SecretScanner.LooksLikeSecret(c.Draft), c.Id));
+
     [Fact]
     public void Held_out_cases_are_left_out_unless_asked_for()
     {
