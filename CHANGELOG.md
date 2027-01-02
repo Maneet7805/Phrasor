@@ -4,7 +4,7 @@ All notable changes to Phrasor are listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
-## [2.1.0] - 2026-12-29
+## [2.1.0] - 2027-01-02
 
 - **Added:** When 10 or fewer of the day's free Groq requests remain, the review window says how many.
 - **Fixed:** A settings file with an empty (null) voice model no longer crashes voice input; the default model is used.
