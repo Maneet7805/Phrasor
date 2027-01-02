@@ -5,6 +5,8 @@ All notable changes to Phrasor are listed here. The format follows [Keep a Chang
 ## [Unreleased]
 
 - **Fixed:** The key-or-token check now also covers dictation, Try it and answers typed in the review window, and your saved personal context (#310).
+- **Fixed:** The key-or-token check now catches NVIDIA and xAI keys pasted on their own (#285).
+- **Fixed:** The key-or-token check now catches Stripe secret and restricted keys (`sk_live_`, `rk_test_` and so on) (#303).
 
 ## [2.1.0] - 2027-01-02
 
