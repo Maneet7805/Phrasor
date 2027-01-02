@@ -111,7 +111,7 @@
             "name": "Groq (free tier)",
             "defaultModel": "openai/gpt-oss-120b",
             "defaultFallbackModel": "openai/gpt-oss-20b",
-            "notes": "Free plan: 30 requests/min, 1,000 requests/day, 8K tokens/min per model. Fast.",
+            "notes": "Free plan: 10 requests/min, 100 requests/day, 8K tokens/min per model. Fast.",
             "urlEditable": false,
             "requiresKey": true
           },

@@ -182,6 +182,7 @@
     if (p.verdict === "Unchanged") addNote("No changes were needed.");
     p.changes.forEach(addNote);
     p.warnings.forEach(function (w) { addNote("Check: " + w); });
+    if (p.notice) addNote(p.notice);
     $("result").hidden = false;
   }
 

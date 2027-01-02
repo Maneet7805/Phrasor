@@ -25,7 +25,7 @@ public sealed record ChatOptions
     public TimeSpan Timeout { get; init; } = TimeSpan.FromSeconds(45);
 }
 
-public sealed record ChatResponse(string Content, string? FinishReason, int PromptTokens, int CompletionTokens, int CachedTokens, string Model);
+public sealed record ChatResponse(string Content, string? FinishReason, int PromptTokens, int CompletionTokens, int CachedTokens, string Model, int? RequestsLeft = null);
 
 public interface ILlmClient
 {
@@ -82,13 +82,20 @@ public sealed partial class OpenAiCompatibleClient(HttpClient http) : ILlmClient
                     cached = GetInt(details, "cached_tokens");
             }
             var model = root.TryGetProperty("model", out var m) && m.ValueKind == JsonValueKind.String ? m.GetString()! : endpoint.Model;
-            return new ChatResponse(content, finish, promptTokens, completionTokens, cached, model);
+            return new ChatResponse(content, finish, promptTokens, completionTokens, cached, model, RequestsLeftToday(endpoint, response));
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or IndexOutOfRangeException or InvalidOperationException)
         {
             throw new LlmException(LlmErrorKind.Server, "The provider returned a response in an unexpected format.", inner: ex);
         }
     }
+
+    // Only Groq's header is known to count the day; other services use the same name for a per-minute count.
+    private static int? RequestsLeftToday(LlmEndpoint endpoint, HttpResponseMessage response) =>
+        endpoint.Preset.Id == ProviderPresets.Groq.Id
+        && response.Headers.TryGetValues("x-ratelimit-remaining-requests", out var values)
+        && int.TryParse(values.FirstOrDefault(), NumberStyles.None, CultureInfo.InvariantCulture, out var left)
+            ? left : null;
 
     public async Task<string> TranscribeAsync(LlmEndpoint endpoint, byte[] audio, string fileName, string? language, TimeSpan timeout, CancellationToken ct)
     {

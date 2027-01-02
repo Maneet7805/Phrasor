@@ -77,6 +77,9 @@ public sealed record OptimizeResult
     /// <summary>Problems found by local validation, e.g. details that may have been dropped.</summary>
     public IReadOnlyList<string> Warnings { get; init; } = [];
 
+    /// <summary>Worth saying but nothing to check, so it doesn't stop an instant replace as a warning does.</summary>
+    public string? Notice { get; init; }
+
     public required string Model { get; init; }
     public TimeSpan Elapsed { get; init; }
     public int PromptTokens { get; init; }

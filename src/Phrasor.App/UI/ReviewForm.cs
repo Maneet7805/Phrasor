@@ -316,6 +316,7 @@ internal sealed class ReviewForm : Form
         _notes.Clear();
         if (note is not null) AppendNote(note + "\n", null, bold: true);
         foreach (var warning in result.Warnings) AppendNote("⚠ " + warning + "\n", Theme.Color("warn"), bold: false);
+        if (result.Notice is not null) AppendNote(result.Notice + "\n", null, bold: false);
         if (result.Questions.Count > 0)
         {
             AppendNote("To get a better answer, consider adding:\n", null, bold: true);

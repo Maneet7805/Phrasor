@@ -39,7 +39,7 @@ public static class ProviderPresets
         DefaultFallbackModel = "openai/gpt-oss-20b",
         KeyUrl = "https://console.groq.com/keys",
         DefaultTranscriptionModel = "whisper-large-v3-turbo",
-        Notes = "Free plan: 30 requests/min, 1,000 requests/day, 8K tokens/min per model. Fast.",
+        Notes = "Free plan: 10 requests/min, 100 requests/day, 8K tokens/min per model. Fast.",
         ApplyExtras = (body, mode) =>
         {
             // gpt-oss models are reasoning models: keep reasoning short and out of the response.
