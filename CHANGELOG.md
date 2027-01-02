@@ -4,6 +4,9 @@ All notable changes to Phrasor are listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+- **Fixed:** The key-or-token check now catches NVIDIA and xAI keys pasted on their own (#285).
+- **Fixed:** The key-or-token check now catches Stripe secret and restricted keys (`sk_live_`, `rk_test_` and so on) (#303).
+
 ## [2.1.0] - 2027-01-02
 
 - **Added:** When 10 or fewer of the day's free Groq requests remain, the review window says how many.
