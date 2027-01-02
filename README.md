@@ -163,7 +163,7 @@ The rewriting rules:
 
 ## Quality
 
-A test set of 128 prompts (13 of them held out for final measurements) runs with code-graded checks, three times each by default, so a change shows up as a per-case pass rate rather than one lucky or unlucky run. It covers simple, vague, coding, debugging, research, writing, study, planning, image-generation, template placeholders, references to material that isn't included, casually stated rules, questions, answers, statements and standing instructions that must keep their type, strict constraints, already-good, long, prompt-injection and non-English drafts. The checks look for:
+A test set of 131 prompts (13 of them held out for final measurements) runs with code-graded checks, three times each by default, so a change shows up as a per-case pass rate rather than one lucky or unlucky run. It covers simple, vague, coding, debugging, research, writing, study, planning, image-generation, template placeholders, references to material that isn't included, casually stated rules, questions, answers, statements and standing instructions that must keep their type, strict constraints, already-good, long, prompt-injection and non-English drafts. The checks look for:
 - dropped details (including the user's own `[slots]` and `{{slots}}`) and leftover markers
 - inserted placeholders and filler phrases
 - invented numbers and over-expansion
