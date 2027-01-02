@@ -4,6 +4,8 @@ All notable changes to Phrasor are listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+- **Fixed:** The key-or-token check now also covers dictation, Try it and answers typed in the review window (#310).
+
 ## [2.1.0] - 2027-01-02
 
 - **Added:** When 10 or fewer of the day's free Groq requests remain, the review window says how many.

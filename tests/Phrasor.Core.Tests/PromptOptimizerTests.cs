@@ -11,6 +11,20 @@ public class PromptOptimizerTests
     private static string Json(string prompt, string verdict = "rewritten", string task = "general") =>
         System.Text.Json.JsonSerializer.Serialize(new { task_type = task, verdict, prompt, changes = new[] { "c" }, questions = new[] { "q?" } });
 
+    [Theory]
+    [InlineData("use password=hunter2hunter2 to log in", null)]
+    [InlineData("fix the login", "password=hunter2hunter2")]
+    public async Task A_key_in_the_draft_or_answers_is_never_sent(string draft, string? answers)
+    {
+        var client = new FakeClient(_ => Json("x"));
+        var ex = await Assert.ThrowsAsync<OptimizeException>(() =>
+            new PromptOptimizer(client).OptimizeAsync(new OptimizeRequest { Text = draft, Answers = answers }, [Primary]));
+
+        Assert.Equal(OptimizeFailure.Secret, ex.Failure);
+        Assert.Equal(Phrasor.Core.Bridge.TryItErrors.HasKey, Phrasor.Core.Bridge.TryItErrors.KindOf(ex));
+        Assert.Empty(client.Calls);
+    }
+
     [Fact]
     public async Task Returns_the_rewritten_prompt_with_metadata()
     {

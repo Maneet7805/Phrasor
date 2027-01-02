@@ -21,7 +21,7 @@ public static class TryItErrors
 {
     public const string Cancelled = "cancelled", NoKey = "no_key", NoModel = "no_model", Empty = "empty", TooLong = "too_long",
         KeyRejected = "key_rejected", ModelNotFound = "model_not_found", RateLimit = "rate_limit", Offline = "offline", Timeout = "timeout",
-        ProviderError = "provider_error", BadResponse = "bad_response", Failed = "failed";
+        ProviderError = "provider_error", BadResponse = "bad_response", HasKey = "has_key", Failed = "failed";
 
     private static readonly Dictionary<string, string> Messages = new()
     {
@@ -29,6 +29,7 @@ public static class TryItErrors
         [NoKey] = "Add your API key in Settings, then try again.",
         [NoModel] = "No model is set up. Check Settings, then try again.",
         [Empty] = "Type or paste a draft first.",
+        [HasKey] = "This looks like it contains a key or token, so it wasn't sent. Remove it and try again.",
         [TooLong] = "That draft is too long to rewrite here. Try a shorter one.",
         [KeyRejected] = "The provider did not accept your API key. Check it in Settings.",
         [ModelNotFound] = "The provider doesn't know that model name. Check the model in Settings.",
@@ -53,6 +54,7 @@ public static class TryItErrors
         OptimizeException { Failure: OptimizeFailure.Empty } => Empty,
         OptimizeException { Failure: OptimizeFailure.TooLong } => TooLong,
         OptimizeException { Failure: OptimizeFailure.NoEndpoint } => NoModel,
+        OptimizeException { Failure: OptimizeFailure.Secret } => HasKey,
         OptimizeException { Failure: OptimizeFailure.BadResponse } => BadResponse,
         OptimizeException { InnerException: { } inner } => KindOf(inner),
         _ => Failed,
