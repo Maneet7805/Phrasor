@@ -87,6 +87,11 @@ public class SettingsShortcutsVoiceTests
     [InlineData("Ctrl+Alt+P", "ctrl+alt+p", "Ctrl+Alt+D", 1)]        // the same chord twice
     [InlineData("Ctrl+Alt+K", "Ctrl+Alt+Shift+P", "Ctrl+Alt+D", 1)]  // held by another app
     [InlineData("Ctrl+Alt+Delete", "Ctrl+Alt+Shift+P", "Ctrl+Alt+D", 1)]
+    [InlineData("Ctrl+Alt+10", "Ctrl+Alt+Shift+P", "Ctrl+Alt+D", 1)]  // a key code, not a key name
+    [InlineData("Ctrl+Alt+65", "Ctrl+Alt+Shift+P", "Ctrl+Alt+D", 1)]
+    [InlineData("Ctrl+Alt+-1", "Ctrl+Alt+Shift+P", "Ctrl+Alt+D", 1)]
+    [InlineData("Ctrl+Alt+A, Shift", "Ctrl+Alt+Shift+P", "Ctrl+Alt+D", 1)]
+    [InlineData("Ctrl+Alt+1", "Ctrl+Alt+F10", "Ctrl+Alt+,", 0)]
     public void Shortcut_problems_are_found_with_a_plain_message(string a, string b, string c, int expected)
     {
         var notes = SettingsPage.CheckShortcuts(new ShortcutsDraft(a, b, c), voiceOn: true, Probe);

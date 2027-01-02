@@ -33,6 +33,7 @@ Most prompts are typed in a hurry: no deliverable, missing context, details buri
 - **Doesn't invent things.** When details are missing it asks you questions instead of making them up. Simple questions stay simple, and good prompts come back unchanged.
 - **Keeps exact details.** URLs, file paths, identifiers, numbers and quoted text are checked after every rewrite. Pasted code, stack traces and logs are held back and restored byte-for-byte.
 - **Your clipboard is safe.** It's saved before and restored after every operation.
+- **Templates.** Copy a fill-in outline for a bug report, code review or feature request from the tray menu. No key or request needed.
 - **Voice dictation.** Tap or hold a shortcut, speak, and the transcript is typed (or optimised) for you.
 - **Free to run.** Uses [Groq's](https://console.groq.com) free API tier by default. No card, no account with us, no server.
 - **Private by design.** Keys are encrypted with Windows DPAPI, and prompt text is never logged. A rewrite is kept only if you press Save to History (see Privacy).
@@ -40,7 +41,7 @@ Most prompts are typed in a hurry: no deliverable, missing context, details buri
 <details>
 <summary><b>See the review window and the word-level diff view</b></summary>
 <br>
-<img src="docs/images/review-improved.png" width="640" alt="Phrasor review window showing an improved prompt, follow-up questions and what changed">
+<img src="docs/images/review-improved.png" width="640" alt="Phrasor review window showing an improved prompt and what changed">
 <br><br>
 <img src="docs/images/review-changes.png" width="640" alt="Changes tab showing removed words in red and added words in green">
 </details>
@@ -162,7 +163,7 @@ The rewriting rules:
 
 ## Quality
 
-A test set of 128 prompts (13 of them held out for final measurements) runs with code-graded checks, three times each by default, so a change shows up as a per-case pass rate rather than one lucky or unlucky run. It covers simple, vague, coding, debugging, research, writing, study, planning, image-generation, template placeholders, references to material that isn't included, casually stated rules, questions, answers, statements and standing instructions that must keep their type, strict constraints, already-good, long, prompt-injection and non-English drafts. The checks look for:
+A test set of 131 prompts (13 of them held out for final measurements) runs with code-graded checks, three times each by default, so a change shows up as a per-case pass rate rather than one lucky or unlucky run. It covers simple, vague, coding, debugging, research, writing, study, planning, image-generation, template placeholders, references to material that isn't included, casually stated rules, questions, answers, statements and standing instructions that must keep their type, strict constraints, already-good, long, prompt-injection and non-English drafts. The checks look for:
 - dropped details (including the user's own `[slots]` and `{{slots}}`) and leftover markers
 - inserted placeholders and filler phrases
 - invented numbers and over-expansion
@@ -170,6 +171,8 @@ A test set of 128 prompts (13 of them held out for final measurements) runs with
 - missing questions on vague drafts
 
 With `--judge`, a second model also checks for answering instead of rewriting, invented details, dropped requirements (a rule or condition the user stated that the rewrite left out), changed intent (a question turned into an instruction, "fix" turned into "explain", a standing instruction turned into a one-off task, or pasted context turned into the task), rewrites written as the AI's reply, and added requests (deliverables, formats or "ask me first" steps the draft didn't ask for). Set the judge on the **Quality check** page to a different provider from the main model, so it isn't grading its own model family.
+
+These figures are for old versions, on an earlier set of 53 prompts. The current set has not been scored the same way.
 
 | Version | Passed all checks | Median / p95 latency |
 | --- | --- | --- |
@@ -182,7 +185,7 @@ The tests used `openai/gpt-oss-120b` on Groq's free tier, with one run per case;
 
 | Provider | Default model | Notes |
 | --- | --- | --- |
-| **Groq** (default) | `openai/gpt-oss-120b`, fallback `openai/gpt-oss-20b` | Free tier: 30 requests/min, 1,000/day and 8K tokens/min per model. That comfortably covers personal use |
+| **Groq** (default) | `openai/gpt-oss-120b`, fallback `openai/gpt-oss-20b` | Free tier: 10 requests/min, 100/day and 8K tokens/min per model, so about 100 rewrites a day on each |
 | Gemini | `gemini-3.5-flash-lite` | Free tier available. Google may use free-tier prompts to improve its products |
 | Ollama | any local model | Fully offline, but slower and RAM-hungry |
 | Custom | any OpenAI-compatible API | Set the base URL, model and key |
@@ -205,7 +208,7 @@ A typical rewrite uses about 1,200 input tokens, most of which is the cached sys
 | --- | --- |
 | Shortcut does nothing | Another app may own it. Settings → Shortcuts shows conflicts. Also check *Pause shortcuts* in the tray menu |
 | "Couldn't read text here" | The field is empty, or the app runs as administrator. Select the text and use *Optimise selection*, or copy it manually |
-| "Rate limit reached" | Wait a few seconds; the fallback model is used automatically |
+| "Rate limit reached" | The fallback model is tried automatically. The message says how long to wait: seconds for the per-minute limit, longer once the day's 100 requests are used up |
 | Result copied instead of replaced | Focus changed, the field changed, or the app rejected the paste. Press <kbd>Ctrl</kbd>+<kbd>V</kbd> |
 | A shortcut types a character (e.g. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd> types "ḍ") | Your keyboard layout uses <kbd>Ctrl</kbd>+<kbd>Alt</kbd> as AltGr. Phrasor warns about this at startup and in Settings; pick a shortcut without <kbd>Ctrl</kbd>+<kbd>Alt</kbd>, e.g. <kbd>Alt</kbd>+<kbd>V</kbd> |
 | Voice records the wrong microphone | Phrasor uses Windows' default recording device: Settings → System → Sound → Input |

@@ -64,7 +64,7 @@ public class BridgeDispatcherTests
         public QualityView GetQuality() => new("gemini", "gemini-3.5-flash-lite", true, false, ChosenCases, false, true, new Dictionary<string, string> { ["gemini"] = "gemini-3.5-flash-lite", ["groq"] = "openai/gpt-oss-120b" });
         public void SetQualityJudge(string provider, string model) => QualityCalls.Add($"judge:{provider}:{model}");
         public QualityCasesView? ChooseQualityCases() { QualityCalls.Add("choose"); return ChosenCases; }
-        public QualityPlanView PlanQuality(QualityRunOptions o) { QualityCalls.Add($"plan:{o}"); return QualityReady ? new(30, 90, 180, 15, 1000, false) : throw new QualityNotReadyException(); }
+        public QualityPlanView PlanQuality(QualityRunOptions o) { QualityCalls.Add($"plan:{o}"); return QualityReady ? new(30, 90, 180, 15, 100, true) : throw new QualityNotReadyException(); }
         public int? StartQualityRun(QualityRunOptions o) { if (!QualityReady) throw new QualityNotReadyException(); if (NextQualityRun is not null) QualityCalls.Add($"run:{o}"); return NextQualityRun; }
         public void CancelQualityRun() => QualityCalls.Add("cancel");
         public bool OpenQualityResults() { QualityCalls.Add("open"); return true; }

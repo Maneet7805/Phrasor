@@ -11,7 +11,9 @@ public static class SecretMapFile
         if (!File.Exists(path)) return [];
         try
         {
-            return JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(path)) ?? [];
+            var map = JsonSerializer.Deserialize<Dictionary<string, string?>>(File.ReadAllText(path)) ?? [];
+            // A null value holds no key, and decoding it would throw.
+            return map.Where(entry => entry.Value is not null).ToDictionary(entry => entry.Key, entry => entry.Value!);
         }
         catch (JsonException ex)
         {

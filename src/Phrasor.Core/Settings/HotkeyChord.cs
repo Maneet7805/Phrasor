@@ -24,7 +24,7 @@ public sealed record HotkeyChord(bool Ctrl, bool Alt, bool Shift, bool Win, stri
                 case "shift": shift = true; break;
                 case "win" or "windows": win = true; break;
                 default:
-                    if (key is not null || ModifierNames.Contains(raw)) return false;
+                    if (key is not null || ModifierNames.Contains(raw) || IsRawKeyCode(raw)) return false;
                     key = NormalizeKey(raw);
                     break;
             }
@@ -53,6 +53,9 @@ public sealed record HotkeyChord(bool Ctrl, bool Alt, bool Shift, bool Win, stri
         parts.Add(DisplayKey(Key));
         return string.Join("+", parts);
     }
+
+    // Enum.TryParse, which the app uses to look a key name up, also takes numbers and comma lists. No key name is either.
+    private static bool IsRawKeyCode(string key) => key.Length > 1 && (char.IsDigit(key[0]) || key[0] == '-' || key.Contains(','));
 
     private static string NormalizeKey(string key) => key.Length == 1 && char.IsDigit(key[0]) ? "D" + key : key.Length == 1 ? key.ToUpperInvariant() : key;
 

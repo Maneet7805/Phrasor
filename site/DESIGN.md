@@ -48,8 +48,8 @@ The page uses the app's own palette (main window, `docs/design/main-window-plan.
 ## Content rules
 
 - Every claim traces to the README, `rewrite-intent.md` or the code. No version number on the page: it would go stale.
-- Screenshots must not show padding such as "ask before drafting" (`rewrite-intent.md` D8). The two review-window shots (`review-improved`, `review-changes`) still do, and need re-capturing with a real model call; the main-window shot has no rewrite in it.
-- Numbers: 128 test drafts, 13 held out, each run 3 times (`eval/cases.json`, `eval/README.md`). Update them when the set changes.
+- Screenshots must not show padding such as "ask before drafting" (`rewrite-intent.md` D8).
+- Numbers: 131 test drafts, 13 held out, each run 3 times (`eval/cases.json`, `eval/README.md`). Update them when the set changes.
 - No analytics, cookies, storage or third-party requests. External links go to GitHub only.
 
 ## Do not

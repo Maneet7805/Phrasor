@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Phrasor: rough prompt in, clear prompt out</title>
 <meta name="description" content="A free Windows tray app. Press a hotkey in any text box, read the rewrite, then decide whether it gets pasted.">
+<link rel="canonical" href="https://maneet7805.github.io/Phrasor/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Phrasor: rough prompt in, clear prompt out">
+<meta property="og:description" content="A free Windows tray app. Press a hotkey in any text box, read the rewrite, then decide whether it gets pasted.">
+<meta property="og:url" content="https://maneet7805.github.io/Phrasor/">
+<meta property="og:image" content="https://maneet7805.github.io/Phrasor/media/review-improved.webp">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/webp" href="media/icon.webp">
 <meta name="theme-color" content="#181615">
@@ -114,7 +121,7 @@ mark{background:rgba(244,157,112,.22);color:var(--peach-hi);border-radius:5px;pa
 .layer.on .keys kbd:nth-of-type(2){animation-delay:.2s}.layer.on .keys kbd:nth-of-type(3){animation-delay:.4s}
 @keyframes drop{0%{opacity:0;transform:translateY(-70px)}70%{opacity:1;transform:translateY(4px);border-bottom-width:2px}100%{opacity:1;transform:translateY(3px);border-bottom-width:3px}}
 .keyrow small{font-size:15px;color:#3a332e;background:rgba(255,255,255,.8);padding:7px 16px;border-radius:999px;border:1px solid var(--line)}
-.ann{position:relative;width:min(100%,calc(min(52vh,540px)*1.3615));aspect-ratio:802/589}
+.ann{position:relative;width:min(100%,calc(min(52vh,540px)*1.3615));aspect-ratio:804/592}
 .shot{width:100%;height:100%;display:block;border-radius:16px;border:1px solid rgba(24,22,21,.25);box-shadow:0 30px 70px rgba(50,35,20,.3)}
 .tag{position:absolute;display:inline-flex;align-items:center;gap:7px;font-size:clamp(10.5px,1.15vw,13px);font-weight:600;color:#fff;background:#181615;padding:6px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35);opacity:0;transform:translateY(8px) scale(.92)}
 .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c,#F49D70)}
@@ -240,6 +247,7 @@ footer .sp{margin-left:auto}
   <a class="btn w" href="#install">Download</a>
 </nav>
 
+<main>
 <header class="hero" id="top" data-th="d">
   <div class="wrap">
     <h1 class="rise">Say it rough.<br><em>Send it sharp.</em></h1>
@@ -284,12 +292,12 @@ footer .sp{margin-left:auto}
       <div class="layer on"><div class="nw"><div class="t"><i></i><i></i><i></i><span>Notepad</span></div><p id="tw"></p></div></div>
       <div class="layer"><div class="nw dim"><div class="t"><i></i><i></i><i></i><span>Notepad</span></div><p>help me write cover letter for software engineering internship at fintech startup mention skills c# python and that i built windows app that rewrites prompts keep brief</p><div class="scan"></div></div>
         <div class="keyrow"><div class="keys"><kbd>Ctrl</kbd><b>+</b><kbd>Alt</kbd><b>+</b><kbd>P</kbd></div><small>Add Shift to rewrite only the selected text</small></div></div>
-      <div class="layer"><div class="ann"><img class="shot" src="media/review-improved.webp" alt="Phrasor review window showing the improved prompt, a follow-up question and what changed">
+      <div class="layer"><div class="ann"><img class="shot" src="media/review-improved.webp" width="804" height="592" alt="Phrasor review window showing the improved prompt and what changed">
         <span class="tag" style="left:30%;top:1.2%;--i:0">Light, Standard or Detailed</span>
         <span class="tag" style="left:6%;top:49.5%;--i:1">Your rewrite. Edit it freely</span>
-        <span class="tag" style="left:52%;top:77.5%;--i:2;--c:#85AB8B">Questions it couldn't guess</span>
+        <span class="tag" style="left:52%;top:77.5%;--i:2;--c:#85AB8B">What it changed, in words</span>
         <span class="tag" style="left:3%;top:96.5%;--i:3">Replace or keep: your call</span></div></div>
-      <div class="layer"><div class="ann"><img class="shot" src="media/review-changes.webp" alt="Changes tab with removed words struck in red and added words underlined in green">
+      <div class="layer"><div class="ann"><img class="shot" src="media/review-changes.webp" width="804" height="592" alt="Changes tab with removed words struck in red and added words underlined in green">
         <span class="tag" style="left:6%;top:45%;--i:0;--c:#e06b6b">Removed</span>
         <span class="tag" style="left:22%;top:45%;--i:1;--c:#5fb36f">Added</span>
         <span class="tag" style="left:3%;top:96.5%;--i:2">Ctrl+Enter pastes. Esc keeps yours</span></div></div>
@@ -372,7 +380,7 @@ footer .sp{margin-left:auto}
 
 <section class="nums pad light" id="proof" data-th="l">
   <div class="wrap">
-    <div class="c rv"><div class="big"><span data-n="128">0</span></div><p>test drafts in the repo, from vague asks to long, non-English and prompt-injection ones</p></div>
+    <div class="c rv"><div class="big"><span data-n="131">0</span></div><p>test drafts in the repo, from vague asks to long, non-English and prompt-injection ones</p></div>
     <div class="c rv"><div class="big"><span data-n="3">0</span><small>×</small></div><p>each draft is run three times, so one lucky answer can't hide a problem</p></div>
     <div class="c rv"><div class="big"><span data-n="13">0</span></div><p>held out of day-to-day tuning, kept for final measurements</p></div>
     <p class="foot rv">You can run it yourself: the Quality check page in the main window. Method and results are in <a href="https://github.com/Maneet7805/Phrasor/blob/main/eval/README.md">eval/README.md</a>.</p>
@@ -405,7 +413,7 @@ footer .sp{margin-left:auto}
   <div class="wrap">
     <h2 class="rv">Questions</h2>
     <details class="rv"><summary>Where does my text go?</summary><p>To the AI provider you chose (Groq by default), only after you press the hotkey. There is no Phrasor server. Your keys are encrypted with Windows DPAPI, and prompt text is never written to the log. Nothing is saved unless you press Save to History; saved items stay on your PC, encrypted for your Windows account.</p></details>
-    <details class="rv"><summary>What does it cost?</summary><p>The app is free. Groq's free tier allows 30 requests a minute and 1,000 a day, which is plenty for personal use. If you pick another provider, its own pricing applies.</p></details>
+    <details class="rv"><summary>What does it cost?</summary><p>The app is free. Groq's free tier allows 10 requests a minute and 100 a day for each model. If you pick another provider, its own pricing applies.</p></details>
     <details class="rv"><summary>What if it rewrites my prompt badly?</summary><p>Press Esc and nothing changes. Your original is also kept in the tray menu under Copy last original text.</p></details>
     <details class="rv"><summary>Can I add my own rules?</summary><p>Yes. In Settings, Requirements, write standing requirements for each kind of task, or for all tasks. They are added word for word to the end of every rewrite and are never sent to the model.</p></details>
     <details class="rv"><summary>Was this PromptForge?</summary><p>Yes, the app was renamed Phrasor. Install it once by hand; on first start it copies your settings and keys from the old folder and leaves the old folder untouched.</p></details>
@@ -419,6 +427,8 @@ footer .sp{margin-left:auto}
     <a class="btn w" href="#install">Download for Windows</a>
   </div>
 </section>
+
+</main>
 
 <footer data-th="d">
   <div class="wrap">

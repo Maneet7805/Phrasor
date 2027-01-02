@@ -37,6 +37,20 @@ public class OpenAiCompatibleClientTests
          "usage":{"prompt_tokens":11,"completion_tokens":7,"prompt_tokens_details":{"cached_tokens":5}}}
         """;
 
+    [Theory]
+    [InlineData("groq", 7)]
+    [InlineData("custom", null)]
+    public async Task The_days_remaining_requests_are_read_from_Groq_only(string provider, int? expected)
+    {
+        var response = Json(GoodReply);
+        response.Headers.Add("x-ratelimit-remaining-requests", "7");
+        var (client, _) = ClientReturning(response);
+
+        var r = await client.CompleteAsync(Endpoint with { Preset = ProviderPresets.Get(provider) }, Messages, new ChatOptions(), CancellationToken.None);
+
+        Assert.Equal(expected, r.RequestsLeft);
+    }
+
     [Fact]
     public async Task Complete_parses_content_usage_and_model()
     {
@@ -245,6 +259,32 @@ public class OpenAiCompatibleClientTests
     public async Task Transcribe_invalid_json_is_a_server_error()
     {
         var (client, _) = ClientReturning(Json("<html>"));
+        var ex = await Assert.ThrowsAsync<LlmException>(() => client.TranscribeAsync(Endpoint, [1], "a.wav", null, TimeSpan.FromSeconds(5), CancellationToken.None));
+        Assert.Equal(LlmErrorKind.Server, ex.Kind);
+    }
+
+    [Theory]
+    [InlineData("[]")]
+    [InlineData("null")]
+    [InlineData("\"Bad gateway\"")]
+    [InlineData("[\"Bad gateway\"]")]
+    [InlineData("""{"error":null}""")]
+    [InlineData("""{"error":5}""")]
+    public async Task An_error_body_with_an_unexpected_json_shape_is_still_mapped_by_status(string body)
+    {
+        var (client, _) = ClientReturning(Json(body, HttpStatusCode.BadGateway));
+        var ex = await Assert.ThrowsAsync<LlmException>(() => client.CompleteAsync(Endpoint, Messages, new ChatOptions(), CancellationToken.None));
+        Assert.Equal(LlmErrorKind.Server, ex.Kind);
+        Assert.Equal(body, ex.Message);
+    }
+
+    [Theory]
+    [InlineData("[]")]
+    [InlineData("\"hello\"")]
+    [InlineData("""{"text":5}""")]
+    public async Task Transcribe_reply_with_an_unexpected_json_shape_is_a_server_error(string body)
+    {
+        var (client, _) = ClientReturning(Json(body));
         var ex = await Assert.ThrowsAsync<LlmException>(() => client.TranscribeAsync(Endpoint, [1], "a.wav", null, TimeSpan.FromSeconds(5), CancellationToken.None));
         Assert.Equal(LlmErrorKind.Server, ex.Kind);
     }

@@ -25,7 +25,7 @@ public sealed record ChatOptions
     public TimeSpan Timeout { get; init; } = TimeSpan.FromSeconds(45);
 }
 
-public sealed record ChatResponse(string Content, string? FinishReason, int PromptTokens, int CompletionTokens, int CachedTokens, string Model);
+public sealed record ChatResponse(string Content, string? FinishReason, int PromptTokens, int CompletionTokens, int CachedTokens, string Model, int? RequestsLeft = null);
 
 public interface ILlmClient
 {
@@ -82,13 +82,20 @@ public sealed partial class OpenAiCompatibleClient(HttpClient http) : ILlmClient
                     cached = GetInt(details, "cached_tokens");
             }
             var model = root.TryGetProperty("model", out var m) && m.ValueKind == JsonValueKind.String ? m.GetString()! : endpoint.Model;
-            return new ChatResponse(content, finish, promptTokens, completionTokens, cached, model);
+            return new ChatResponse(content, finish, promptTokens, completionTokens, cached, model, RequestsLeftToday(endpoint, response));
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or IndexOutOfRangeException or InvalidOperationException)
         {
             throw new LlmException(LlmErrorKind.Server, "The provider returned a response in an unexpected format.", inner: ex);
         }
     }
+
+    // Only Groq's header is known to count the day; other services use the same name for a per-minute count.
+    private static int? RequestsLeftToday(LlmEndpoint endpoint, HttpResponseMessage response) =>
+        endpoint.Preset.Id == ProviderPresets.Groq.Id
+        && response.Headers.TryGetValues("x-ratelimit-remaining-requests", out var values)
+        && int.TryParse(values.FirstOrDefault(), NumberStyles.None, CultureInfo.InvariantCulture, out var left)
+            ? left : null;
 
     public async Task<string> TranscribeAsync(LlmEndpoint endpoint, byte[] audio, string fileName, string? language, TimeSpan timeout, CancellationToken ct)
     {
@@ -112,9 +119,9 @@ public sealed partial class OpenAiCompatibleClient(HttpClient http) : ILlmClient
             using var doc = JsonDocument.Parse(text);
             return doc.RootElement.TryGetProperty("text", out var t) ? (t.GetString() ?? "").Trim() : "";
         }
-        catch (JsonException ex)
+        catch (Exception ex) when (ex is JsonException or InvalidOperationException)
         {
-            throw new LlmException(LlmErrorKind.Server, "The transcription response was not valid JSON.", inner: ex);
+            throw new LlmException(LlmErrorKind.Server, "The transcription response was in an unexpected format.", inner: ex);
         }
     }
 
@@ -185,12 +192,16 @@ public sealed partial class OpenAiCompatibleClient(HttpClient http) : ILlmClient
             using var doc = JsonDocument.Parse(body);
             var root = doc.RootElement;
             if (root.ValueKind == JsonValueKind.Array && root.GetArrayLength() > 0) root = root[0]; // Gemini sometimes wraps errors in an array
-            if (root.TryGetProperty("error", out var error))
+            // TryGetProperty throws on anything but an object, and an error body can be any JSON.
+            if (root.ValueKind == JsonValueKind.Object)
             {
-                if (error.ValueKind == JsonValueKind.String) return error.GetString();
-                if (error.TryGetProperty("message", out var msg) && msg.ValueKind == JsonValueKind.String) return msg.GetString();
+                if (root.TryGetProperty("error", out var error))
+                {
+                    if (error.ValueKind == JsonValueKind.String) return error.GetString();
+                    if (error.ValueKind == JsonValueKind.Object && error.TryGetProperty("message", out var msg) && msg.ValueKind == JsonValueKind.String) return msg.GetString();
+                }
+                if (root.TryGetProperty("message", out var m) && m.ValueKind == JsonValueKind.String) return m.GetString();
             }
-            if (root.TryGetProperty("message", out var m) && m.ValueKind == JsonValueKind.String) return m.GetString();
         }
         catch (JsonException)
         {

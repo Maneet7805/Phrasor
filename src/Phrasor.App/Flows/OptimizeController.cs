@@ -137,7 +137,10 @@ internal sealed class OptimizeController(AppServices services)
             {
                 var result = await OptimizeAsync(text, settings.DefaultMode, TaskType.Auto, null, appLabel, CancellationToken.None);
                 if (result.Warnings.Count == 0 && !result.IsUnchanged)
+                {
+                    if (result.Notice is not null) services.Notify(result.Notice, ToolTipIcon.Info);
                     return new ReviewDecision(ReviewAction.Accept, result.Prompt);
+                }
                 context = context with { Preloaded = result };
             }
             catch (Exception ex) when (ex is OptimizeException or MissingKeyException)

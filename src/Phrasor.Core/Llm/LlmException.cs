@@ -77,13 +77,19 @@ public sealed partial class LlmException : Exception
         or LlmErrorKind.Auth
         or LlmErrorKind.InvalidJsonOutput;
 
+    // A day's limit asks for a wait of minutes or hours; "864 s" reads as noise.
+    private static string Wait(TimeSpan wait) =>
+        wait.TotalSeconds <= 90 ? $"{Math.Ceiling(wait.TotalSeconds)} s"
+        : wait.TotalMinutes <= 90 ? $"{Math.Ceiling(wait.TotalMinutes)} min"
+        : $"{Math.Ceiling(wait.TotalHours)} hours";
+
     /// <summary>A message suitable for showing to the user.</summary>
     public string UserMessage => Kind switch
     {
         LlmErrorKind.Auth => "The API key was rejected. Check it in Settings → Model.",
         LlmErrorKind.RateLimit => RetryAfter is { } wait
-            ? $"Free-tier rate limit reached. Try again in about {Math.Ceiling(wait.TotalSeconds)} s."
-            : "Free-tier rate limit reached. Wait a minute and try again.",
+            ? $"Free-tier rate limit reached. Try again in about {Wait(wait)}."
+            : "Free-tier rate limit reached. Try again later.",
         LlmErrorKind.TooLarge => "This prompt is too long for the model's free-tier limit. Try Light mode, optimise a selection, or shorten the pasted material.",
         LlmErrorKind.ModelNotFound => "The model name wasn't recognised by the provider. Check it in Settings → Model.",
         LlmErrorKind.Truncated => "The model ran out of output space. Try again, or use Light mode.",

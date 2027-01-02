@@ -140,6 +140,8 @@ public static class SettingsStore
             settings.History.RetentionDays = HistoryRetention.Normalise(settings.History.RetentionDays);
             settings.Judge ??= new AppSettings().Judge;
             settings.StandingRequirements ??= [];
+            // A null value holds no requirement, and reading its length would throw.
+            settings.StandingRequirements = settings.StandingRequirements.Where(entry => entry.Value is not null).ToDictionary();
             return settings;
         }
         catch (Exception ex) when (ex is JsonException or IOException or NotSupportedException)

@@ -109,6 +109,15 @@ public class SettingsLoadTests
     }
 
     [Fact]
+    public void A_standing_requirement_with_no_value_is_dropped_and_the_others_are_kept()
+    {
+        var loaded = LoadJson("""{"standingRequirements":{"Coding":null,"All":"Be brief."}}""");
+
+        Assert.Equal("All", Assert.Single(loaded.StandingRequirements).Key);
+        Assert.Equal("Be brief.", loaded.StandingRequirements["All"]);
+    }
+
+    [Fact]
     public void The_theme_setting_round_trips()
     {
         var path = Path.GetTempFileName();

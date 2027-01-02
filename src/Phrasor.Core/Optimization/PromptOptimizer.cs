@@ -85,6 +85,7 @@ public sealed class PromptOptimizer(ILlmClient client, Func<TimeSpan, Cancellati
         var completionTokens = response.CompletionTokens;
         var cachedTokens = response.CachedTokens;
         var warnings = new List<string>();
+        var requestsLeft = response.RequestsLeft;
 
         // Repair pass: exact details (paths, numbers, identifiers...) that the rewrite dropped.
         var repairOutcome = RepairOutcome.NotNeeded;
@@ -121,6 +122,7 @@ public sealed class PromptOptimizer(ILlmClient client, Func<TimeSpan, Cancellati
                         promptTokens += repairResponse.PromptTokens;
                         completionTokens += repairResponse.CompletionTokens;
                         cachedTokens += repairResponse.CachedTokens;
+                        if (repairEndpoint.Equals(endpoint)) requestsLeft = repairResponse.RequestsLeft ?? requestsLeft;
                         repairOutcome = RepairOutcome.NoImprovement;
                         repairFailure = null;
                         var repaired = ResponseParser.Parse(repairResponse.Content);
@@ -164,10 +166,14 @@ public sealed class PromptOptimizer(ILlmClient client, Func<TimeSpan, Cancellati
                 warnings.Add("Check these numbers; they weren't in your draft: " + string.Join(", ", added.Take(8)));
         }
 
-        // Tell the user when the backup model answered: its rewrites of long drafts can be weaker, and a rate limit
-        // usually clears within a minute, so re-running may get the main model.
+        // Tell the user when the backup model answered: its rewrites of long drafts can be weaker, and re-running
+        // after a rate limit clears may get the main model.
         if (IndexOfEndpoint(endpoints, endpoint) > 0)
-            warnings.Add($"Answered by the backup model ({endpoint.Label}) because {endpoints[0].Label} couldn't answer. Press Ctrl+R after a minute to try the main model again.");
+            warnings.Add($"Answered by the backup model ({endpoint.Label}) because {endpoints[0].Label} couldn't answer. Press Ctrl+R later to try the main model again.");
+
+        var notice = requestsLeft is { } left and <= LowRequestsLeft
+            ? $"{left} free {(left == 1 ? "request" : "requests")} left today on {endpoint.Model}."
+            : null;
 
         string finalPrompt;
         var verdict = parsed.Verdict;
@@ -197,6 +203,7 @@ public sealed class PromptOptimizer(ILlmClient client, Func<TimeSpan, Cancellati
             Changes = verdict == Verdict.Unchanged ? [] : parsed.Changes,
             Questions = parsed.Questions,
             Warnings = warnings,
+            Notice = notice,
             Model = endpoint.Label,
             Elapsed = stopwatch.Elapsed,
             PromptTokens = promptTokens,
@@ -210,6 +217,9 @@ public sealed class PromptOptimizer(ILlmClient client, Func<TimeSpan, Cancellati
             FailedCalls = failedCalls,
         };
     }
+
+    /// <summary>At or below this many of the day's requests, the user is told.</summary>
+    private const int LowRequestsLeft = 10;
 
     /// <summary>A repair shorter than this share of the first rewrite is treated as a bad repair and dropped.</summary>
     private const double MinRepairLengthRatio = 0.9;

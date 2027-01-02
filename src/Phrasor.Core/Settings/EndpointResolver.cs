@@ -63,8 +63,14 @@ public static class EndpointResolver
         a.Preset.Id == b.Preset.Id &&
         (a.Preset.Id is not ("custom" or "ollama") || a.BaseUrl.TrimEnd('/').Equals(b.BaseUrl.TrimEnd('/'), StringComparison.OrdinalIgnoreCase));
 
-    public static LlmEndpoint? ResolveVoice(AppSettings settings, ISecretStore secrets) =>
-        Build(settings.Voice.Provider, settings.Voice.Model, settings.Voice.BaseUrl, secrets, out _);
+    public static LlmEndpoint? ResolveVoice(AppSettings settings, ISecretStore secrets)
+    {
+        // A hand-edited file can leave the model empty; the provider would refuse an empty name.
+        var model = string.IsNullOrWhiteSpace(settings.Voice.Model)
+            ? ProviderPresets.Get(settings.Voice.Provider).DefaultTranscriptionModel ?? ""
+            : settings.Voice.Model;
+        return Build(settings.Voice.Provider, model, settings.Voice.BaseUrl, secrets, out _);
+    }
 
     public static LlmEndpoint? Build(string providerId, string model, string? baseUrl, ISecretStore secrets, out MissingKeyException? keyProblem)
     {
