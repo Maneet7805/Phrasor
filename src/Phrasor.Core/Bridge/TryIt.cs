@@ -29,7 +29,7 @@ public static class TryItErrors
         [NoKey] = "Add your API key in Settings, then try again.",
         [NoModel] = "No model is set up. Check Settings, then try again.",
         [Empty] = "Type or paste a draft first.",
-        [HasKey] = "This looks like it contains a key or token, so it wasn't sent. Remove it and try again.",
+        [HasKey] = "The draft or your personal context looks like it contains a key or token, so it wasn't sent. Remove it and try again.",
         [TooLong] = "That draft is too long to rewrite here. Try a shorter one.",
         [KeyRejected] = "The provider did not accept your API key. Check it in Settings.",
         [ModelNotFound] = "The provider doesn't know that model name. Check the model in Settings.",

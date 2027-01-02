@@ -4,7 +4,7 @@ All notable changes to Phrasor are listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
-- **Fixed:** The key-or-token check now also covers dictation, Try it and answers typed in the review window (#310).
+- **Fixed:** The key-or-token check now also covers dictation, Try it and answers typed in the review window, and your saved personal context (#310).
 
 ## [2.1.0] - 2027-01-02
 
